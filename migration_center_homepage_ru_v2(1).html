@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Центры консультирования и подготовки трудовых мигрантов перед выездом</title>
+<style>
+  /* ============================================================
+     ЦВЕТА САЙТА (меняйте здесь, чтобы поменять цвет по всему сайту)
+     --brand      : основной синий (шапка, меню, кнопки-блоки)
+     --brand-dark : тёмно-синий (footer, текст заголовков)
+     --accent     : оранжевый (кнопки действия)
+     ============================================================ */
+  :root{
+    --brand:#185fa5;
+    --brand-dark:#0d2c3f;
+    --footer:#16242e;
+    --accent:#d85a30;
+    --page:#ffffff;
+    --ink:#2c3a30;
+    --muted:#5f5e5a;
+    --line:#e2e2dd;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:Arial, "Helvetica Neue", Helvetica, sans-serif;
+    background:#eef0f2;
+    color:var(--ink);
+  }
+  .site{
+    max-width:1180px;
+    margin:0 auto;
+    background:var(--page);
+  }
+
+  /* ---------- ШАПКА: название + герб + язык ---------- */
+  .header{
+    background:var(--brand);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:16px 22px;
+  }
+  .crest{
+    width:56px;height:56px;border-radius:50%;
+    background:#fff;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--brand);font-size:26px;font-weight:bold;
+  }
+  .header .name{font-size:16px;font-weight:bold;line-height:1.35;}
+  .header .right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .lang{border:1px solid #5b8fc4;border-radius:4px;padding:2px 9px;font-size:13px;}
+
+  /* ---------- МЕНЮ ---------- */
+  .menu{
+    background:var(--brand);
+    border-top:1px solid #2f74b8;
+    display:flex;align-items:center;gap:24px;
+    padding:0 22px;height:48px;
+    color:#fff;font-size:14px;
+  }
+  .menu a{color:#fff;text-decoration:none;}
+  .menu .reg-btn{
+    margin-left:auto;
+    background:var(--accent);color:#fff;
+    padding:8px 16px;border-radius:6px;font-weight:bold;
+    text-decoration:none;
+  }
+
+  /* ---------- ОБЩИЕ ОТСТУПЫ СЕКЦИЙ ---------- */
+  .section{padding:20px 22px;}
+
+  /* ---------- HERO + ПОРТРЕТ ПРЕЗИДЕНТА ---------- */
+  .hero-row{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;}
+  .hero{
+    position:relative;border-radius:8px;overflow:hidden;min-height:250px;
+    background:linear-gradient(135deg,#1d4e6b,#185fa5);
+    display:flex;align-items:flex-end;
+  }
+  .hero .photo-note{
+    position:absolute;top:48%;left:0;right:0;transform:translateY(-60px);
+    text-align:center;color:rgba(255,255,255,.45);font-size:12px;
+  }
+  .hero .arrows{
+    position:absolute;top:12px;left:12px;right:12px;
+    display:flex;justify-content:space-between;color:rgba(255,255,255,.85);font-size:18px;
+  }
+  .hero .caption{
+    position:relative;background:rgba(13,44,63,.78);width:100%;
+    padding:18px 20px;color:#fff;
+  }
+  .hero .caption h1{font-size:20px;margin:0 0 6px;line-height:1.3;}
+  .hero .caption p{font-size:13px;color:#dbe7f0;margin:0 0 12px;line-height:1.5;}
+  .btn-accent{
+    display:inline-block;background:var(--accent);color:#fff;
+    font-size:13px;padding:8px 15px;border-radius:6px;font-weight:bold;
+    text-decoration:none;
+  }
+  .pres{
+    border:1px solid #d6e3d6;border-radius:8px;background:#eef4ec;
+    padding:12px;display:flex;flex-direction:column;
+  }
+  .pres .frame{
+    flex:1;border-radius:6px;background:#dde7ee;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:130px;color:#5a6b78;font-size:11px;text-align:center;
+  }
+  .pres .frame .ic{font-size:44px;margin-bottom:6px;}
+  .pres .txt{font-size:12px;color:var(--ink);line-height:1.45;margin-top:10px;}
+  .pres .link{font-size:12px;color:var(--brand);text-align:center;margin-top:6px;}
+
+  /* ---------- НОВОСТИ ---------- */
+  .news-head{
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:2px solid var(--brand);padding-bottom:6px;margin-bottom:12px;
+  }
+  .news-head h2{font-size:18px;margin:0;color:var(--brand-dark);}
+  .news-head .all{font-size:12px;color:var(--brand);text-decoration:none;}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .news-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .news-card .img{height:80px;background:#dde7ee;display:flex;align-items:center;justify-content:center;color:#9aa8b2;font-size:24px;}
+  .news-card .ttl{padding:9px 10px;font-size:12px;color:var(--ink);line-height:1.4;}
+
+  /* ---------- СТРАНЫ ---------- */
+  .countries-title{text-align:center;margin-bottom:4px;}
+  .countries-title h2{font-size:18px;margin:0;color:var(--brand-dark);}
+  .countries-title .underline{width:46px;height:3px;background:var(--accent);margin:8px auto 0;}
+  .countries-intro{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 16px;}
+  .country-main{
+    border:2px solid var(--brand);border-radius:8px;background:#f3f8fd;
+    padding:14px;display:flex;align-items:center;gap:14px;margin-bottom:12px;
+    text-decoration:none;
+  }
+  .flag{
+    width:44px;height:44px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:bold;
+  }
+  .flag.big{background:var(--brand);color:#fff;}
+  .flag.sm{width:38px;height:38px;background:#e6f1fb;color:var(--brand);font-size:11px;}
+  .country-main .t1{font-size:15px;font-weight:bold;color:var(--brand-dark);}
+  .country-main .t2{font-size:12px;color:var(--muted);}
+  .country-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .country-card{
+    border:1px solid #cfd6dd;border-radius:8px;padding:12px;
+    display:flex;align-items:center;gap:11px;text-decoration:none;
+    color:var(--brand-dark);font-size:14px;font-weight:bold;
+  }
+  .country-card.add{border-style:dashed;color:#888780;justify-content:center;font-weight:normal;font-size:12px;}
+
+  /* ---------- ВЫГОДЫ + ПРЕДУПРЕЖДЕНИЕ ---------- */
+  .two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;}
+  .benefits h2{font-size:17px;margin:0 0 8px;color:var(--brand-dark);}
+  .benefits p{font-size:13px;line-height:1.6;margin:0;}
+  .warning{
+    background:#fbeae4;border:1px solid var(--accent);border-radius:8px;padding:14px;
+  }
+  .warning .wh{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .warning .wh .ic{color:#993c1d;font-size:20px;}
+  .warning .wh .ttl{font-size:15px;font-weight:bold;color:#993c1d;}
+  .warning p{font-size:13px;color:#712b13;line-height:1.55;margin:0;}
+  .warning .wlink{font-size:13px;color:#993c1d;font-weight:bold;margin-top:9px;display:block;text-decoration:none;}
+
+  /* ---------- РЕГИСТРАЦИЯ + QR ---------- */
+  .register{background:var(--brand);color:#fff;padding:26px 22px;}
+  .register-inner{
+    display:grid;grid-template-columns:1.5fr auto;gap:26px;align-items:center;
+    max-width:780px;margin:0 auto;
+  }
+  .register h2{font-size:18px;margin:0 0 8px;}
+  .register p{font-size:13px;color:#dbe7f0;line-height:1.55;margin:0 0 14px;}
+  .qr-wrap{text-align:center;}
+  .qr-box{
+    width:128px;height:128px;background:#fff;border-radius:8px;padding:8px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto;
+  }
+  .qr-inner{
+    width:100%;height:100%;border:1px dashed #b4b2a9;border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#5f5e5a;font-size:9px;text-align:center;line-height:1.2;
+  }
+  .qr-inner .ic{font-size:46px;margin-bottom:4px;}
+  .qr-note{font-size:12px;color:#dbe7f0;margin-top:8px;max-width:135px;margin-left:auto;margin-right:auto;}
+
+  /* ---------- TELEGRAM-БЛОК ---------- */
+  .tg{
+    background:#e9f3fb;border-top:1px solid #d3e3f1;
+    padding:20px 22px;
+  }
+  .tg-inner{
+    display:grid;grid-template-columns:1.5fr auto;gap:26px;align-items:center;
+    max-width:780px;margin:0 auto;
+  }
+  .tg-left{display:flex;align-items:flex-start;gap:14px;}
+  .tg-ic{
+    width:46px;height:46px;border-radius:50%;background:#229ed9;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+  }
+  .tg h2{font-size:17px;margin:0 0 6px;color:var(--brand-dark);}
+  .tg p{font-size:13px;color:var(--ink);line-height:1.55;margin:0 0 6px;}
+  .tg .handle{font-size:14px;font-weight:bold;color:#1b7fb0;text-decoration:none;}
+  .tg-qr-box{
+    width:118px;height:118px;background:#fff;border-radius:8px;padding:8px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto;
+    border:1px solid #d3e3f1;
+  }
+  .tg-qr-inner{
+    width:100%;height:100%;border:1px dashed #b4b2a9;border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#5f5e5a;font-size:9px;text-align:center;line-height:1.2;
+  }
+  .tg-qr-inner .ic{font-size:42px;margin-bottom:4px;}
+  .tg-qr-note{font-size:11.5px;color:var(--muted);margin-top:8px;max-width:130px;margin-left:auto;margin-right:auto;}
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    background:var(--footer);color:#cdd9e1;padding:20px 22px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+  .footer .ttl{font-size:14px;font-weight:bold;color:#fff;margin-bottom:4px;}
+  .footer .l{font-size:12px;line-height:1.5;}
+  .footer .r{text-align:right;}
+  .footer .r .lbl{font-size:12px;color:#9fb2bd;}
+  .footer .r .phones{font-size:15px;font-weight:bold;color:#fff;}
+  .footer .r .link{font-size:11px;color:#5fa0d8;margin-top:3px;text-decoration:none;display:block;}
+
+  /* ---------- АДАПТИВ ДЛЯ ТЕЛЕФОНА ---------- */
+  @media (max-width:760px){
+    .hero-row,.two-col,.country-grid,.register-inner,.tg-inner{grid-template-columns:1fr;}
+    .news-grid{grid-template-columns:1fr;}
+    .menu{flex-wrap:wrap;height:auto;padding:10px 22px;gap:14px;}
+    .menu .reg-btn{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div class="site">
+
+  <!-- ===================== ШАПКА ===================== -->
+  <header class="header">
+    <div class="crest">Г</div>
+    <div class="name">Государственное учреждение «Центры консультирования и подготовки трудовых мигрантов перед выездом»</div>
+    <div class="right">
+      <span>f</span>
+      <span class="lang">RU</span>
+    </div>
+  </header>
+
+  <!-- ===================== МЕНЮ ===================== -->
+  <nav class="menu">
+    <a href="#">О Центре</a>
+    <a href="#">Страны</a>
+    <a href="#">Перед выездом</a>
+    <a href="#">Новости</a>
+    <a href="#">Контакты</a>
+    <a href="#" class="reg-btn">Получить регистрацию</a>
+  </nav>
+
+  <!-- ===================== HERO + ПРЕЗИДЕНТ ===================== -->
+  <section class="section">
+    <div class="hero-row">
+      <div class="hero">
+        <div class="arrows"><span>&#8249;</span><span>&#8250;</span></div>
+        <div class="photo-note">фото / слайдер</div>
+        <div class="caption">
+          <h1>Собираетесь на работу за границу? Начните с безопасного шага.</h1>
+          <p>Мы — государственный Центр. Помогаем гражданам Таджикистана уехать на работу законно и безопасно. Все услуги бесплатны.</p>
+          <a href="#" class="btn-accent">Узнать, с чего начать</a>
+        </div>
+      </div>
+      <div class="pres">
+        <div class="frame">
+          <div class="ic">&#128100;</div>
+          Портрет Президента<br>(вставит разработчик)
+        </div>
+        <div class="txt">Послания и выступления Основателя мира и национального единства — Лидера нации, Президента Республики Таджикистан</div>
+        <div class="link">www.president.tj</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== НОВОСТИ ===================== -->
+  <section class="section">
+    <div class="news-head">
+      <h2>Новости</h2>
+      <a href="#" class="all">Все новости</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card"><div class="img">&#128247;</div><div class="ttl">Информационная сессия в районе</div></div>
+      <div class="news-card"><div class="img">&#128247;</div><div class="ttl">Ярмарка свободных вакансий</div></div>
+      <div class="news-card"><div class="img">&#128247;</div><div class="ttl">Встреча с жителями джамоата</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== СТРАНЫ ===================== -->
+  <section class="section">
+    <div class="countries-title">
+      <h2>Куда можно поехать</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="countries-intro">Выберите страну — узнайте условия, реальный заработок и порядок выезда.</div>
+
+    <a href="#" class="country-main">
+      <div class="flag big">RU</div>
+      <div style="flex:1;">
+        <div class="t1">Россия</div>
+        <div class="t2">Куда уезжает большинство — читать внимательно</div>
+      </div>
+      <span style="color:var(--brand);">&#8594;</span>
+    </a>
+
+    <div class="country-grid">
+      <a href="#" class="country-card"><div class="flag sm">UK</div>Великобритания</a>
+      <a href="#" class="country-card"><div class="flag sm">KR</div>Южная Корея</a>
+      <a href="#" class="country-card"><div class="flag sm">PL</div>Польша</a>
+      <a href="#" class="country-card"><div class="flag sm">LV</div>Латвия</a>
+      <a href="#" class="country-card"><div class="flag sm">DE</div>Германия</a>
+      <div class="country-card add">+ Добавляется через админ-панель</div>
+    </div>
+  </section>
+
+  <!-- ===================== ВЫГОДЫ + ПРЕДУПРЕЖДЕНИЕ ===================== -->
+  <section class="section">
+    <div class="two-col">
+      <div class="benefits">
+        <h2>Чем мы вам поможем</h2>
+        <p>До отъезда вы узнаете правду о выбранной стране: сколько реально останется денег после всех расходов, какие нужны документы и что вас ждёт на месте. Мы поможем пройти подготовку и собрать бумаги, чтобы вы уехали готовым. После обучения вы получите свидетельство о своих навыках — оно пригодится и за границей, и дома. Всё это бесплатно.</p>
+      </div>
+      <div class="warning">
+        <div class="wh"><span class="ic">&#9888;</span><span class="ttl">Никому не платите за наши услуги</span></div>
+        <p>Государственный Центр никогда не берёт денег. Если кто-то обещает устроить вас на работу «через Центр» за плату — это обман. Не отдавайте посредникам деньги, паспорт или документы. Сначала проверьте у нас.</p>
+        <a href="#" class="wlink">Как распознать обман &#8594;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== РЕГИСТРАЦИЯ + QR ===================== -->
+  <section class="register">
+    <div class="register-inner">
+      <div>
+        <h2>Зарегистрируйтесь в Центре</h2>
+        <p>Зарегистрируйтесь, чтобы получить полный доступ к услугам Центра, актуальную информацию о работе и поддержку на каждом этапе. Это бесплатно, а ваши данные под защитой государства.</p>
+        <a href="#" class="btn-accent">Получить регистрацию</a>
+      </div>
+      <div class="qr-wrap">
+        <!-- РАЗРАБОТЧИК: замените блок .qr-inner на <img src="qr.png"> с вашим QR-кодом -->
+        <div class="qr-box">
+          <div class="qr-inner">
+            <div class="ic">&#9783;</div>
+            QR-код<br>(вставит разработчик)
+          </div>
+        </div>
+        <div class="qr-note">Сканируйте, чтобы зарегистрироваться</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELEGRAM ===================== -->
+  <section class="tg">
+    <div class="tg-inner">
+      <div class="tg-left">
+        <div class="tg-ic">&#9993;</div>
+        <div>
+          <h2>Наш Telegram</h2>
+          <p>Вступайте в наш Telegram — задавайте вопросы и получайте ответы от Центра.</p>
+          <!-- РАЗРАБОТЧИК: вставьте реальную ссылку/имя группы -->
+          <a href="#" class="handle">@____________</a>
+        </div>
+      </div>
+      <div class="tg-qr-wrap" style="text-align:center;">
+        <!-- РАЗРАБОТЧИК: замените блок .tg-qr-inner на <img src="telegram-qr.png"> -->
+        <div class="tg-qr-box">
+          <div class="tg-qr-inner">
+            <div class="ic">&#9783;</div>
+            QR-код Telegram<br>(вставит разработчик)
+          </div>
+        </div>
+        <div class="tg-qr-note">Сканируйте, чтобы вступить в группу</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="l">
+      <div class="ttl">Свяжитесь с нами</div>
+      Есть вопросы? Приходите в наш центр или позвоните. Консультация бесплатна.
+    </div>
+    <div class="r">
+      <div class="lbl">Телефоны для связи</div>
+      <div class="phones">225-05-75 · 225-02-21</div>
+      <a href="#" class="link">Все адреса и контакты &#8594;</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
